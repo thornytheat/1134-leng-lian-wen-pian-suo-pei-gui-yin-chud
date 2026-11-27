@@ -18,6 +18,17 @@ docker compose up --build -d
 - 责任分类 `liability_model`
 - 索赔排队 `claim_triage`
 - 证据送审 `carrier_dossier`
+- 结案重算 `settlement_recompute`（撤回/更正账本重放、概率重算与排队分流，独立于六环节流水线）
+
+结案重算可单独运行，读取 `sample_data/settlement_ledger_events.csv`、
+`sample_data/trained_filings.txt` 与 `sample_data/open_claims_recompute.csv`：
+
+```sh
+python -m coldroute.settlement_recompute.service
+```
+
+输出包含账本重放（生效版本与被忽略的迟到撤回）、校准来源（训练折/未训练双类回补/停发）
+及每笔未决索赔的赔付概率与排队去向。
 
 ## 查看运行结果
 
